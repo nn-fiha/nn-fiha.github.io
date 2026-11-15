@@ -11,10 +11,11 @@ const experiences = [
     current: true,
     logo: process.env.PUBLIC_URL + '/images/zelflogo-Cv6SuQ3l.png',
     bullets: [
-      { label: 'NLP system auditing', text: 'Audit production NLP features, including translation, sentiment analysis, summarization, and AI-generated insights, by tracing errors through Google Cloud logs, database queries, and API testing.' },
-      { label: 'Root-cause analysis', text: 'Investigate failures to identify their underlying causes, supporting faster fixes and preventing recurrence.' },
-      { label: 'Testing and coverage', text: 'Run functional, regression, smoke, sanity, and user acceptance testing. Build and maintain automated test suites in Playwright and write detailed test cases to improve coverage.' },
-      { label: 'Collaboration', text: 'Track and manage defects in Jira and work with developers and stakeholders to keep releases aligned with project goals.' },
+      { label: 'AI output evaluation', text: 'Evaluate production AI features including brand detection, transcription, summarisation, sentiment and safety vetting against real content rather than response shape alone, using decoy inputs to measure false positives and logging false negatives with timestamps.' },
+      { label: 'NLP system auditing', text: 'Audit translation, sentiment and summarisation across platforms and languages, tracing failures through cloud logs, database queries and API calls to isolate underlying causes and prevent recurrence.' },
+      { label: 'Cross-language SDK testing', text: 'Design and run functional and security suites for a public API across eight official SDKs in Python, TypeScript, Go, Rust, Ruby, C# and Java, comparing each against the OpenAPI specification and reporting divergences in behaviour, types and error handling.' },
+      { label: 'Security testing', text: 'Test authentication and integrity paths including key scoping and revocation, cross-tenant access, signed URL expiry and tampering, webhook signature verification and checksum validation on delivered artefacts.' },
+      { label: 'Testing, coverage and automation', text: 'Run functional, regression, smoke, sanity and user acceptance testing, maintain a daily Playwright suite in CI, and run a weekly pairwise covering array across search parameters to measure coverage and latency.' },
     ],
   },
   {

@@ -7,11 +7,10 @@ import ScholarIcon from '../icons/ScholarIcon'
 const linkClass = 'text-blue-600 dark:text-blue-400 hover:underline font-medium';
 
 const interests = [
-    'Natural Language Processing',
-    'Reliability and evaluation of LLMs',
-    'Low-resource and multilingual NLP',
-    'Human-AI interaction',
-    'Machine Learning',
+    'Reliability and Evaluation of LLMs',
+    'Low-Resource and Multilingual NLP',
+    'AI Safety and LLM Security',
+    'AI in Software Engineering',
 ];
 
 function Data({ name }) {
@@ -29,7 +28,7 @@ function Data({ name }) {
                 <br /><br />
                 I completed my MSc in Computer Science and Engineering at Jahangirnagar University, where my thesis, <i>Multilingual Sentiment Analysis of Social Media Reactions to OpenAI&rsquo;s Ghibli-Style Image Generation Feature</i>, studied how audiences across different languages responded to a widely discussed generative AI release. It was conducted under the supervision of <a href='https://juniv.edu/teachers/israt' target='_blank' rel='noopener noreferrer' className={linkClass}>Professor Dr. Israt Jahan</a>. Earlier, my undergraduate thesis, <i>Deep Learning Based Bangladeshi Currency Coin Recognition</i>, built to help visually impaired users identify currency, was published at ICREST&rsquo;25. It was conducted under the supervision of <a href='https://scholar.google.com/citations?user=vuqUDk0AAAAJ' target='_blank' rel='noopener noreferrer' className={linkClass}>Professor Md. Golam Moazzam</a>.
                 <br /><br />
-                <span className='block border-l-4 border-blue-500 dark:border-blue-400 pl-4 my-1 text-slate-800 dark:text-zinc-200'>I am a <strong className='font-semibold'>prospective graduate student</strong> and my research interests include <strong className='font-semibold'>Natural Language Processing (NLP)</strong>, <strong className='font-semibold'>Machine Learning (ML)</strong>, <strong className='font-semibold'>Artificial Intelligence (AI)</strong>, and <strong className='font-semibold'>Human-Computer Interaction (HCI)</strong>. Within NLP, I am drawn to the reliability, truthfulness, and evaluation of large language models, low-resource and multilingual settings, and how people interact with and rely on these systems.</span>
+                <span className='block border-l-4 border-blue-500 dark:border-blue-400 pl-4 my-1 text-slate-800 dark:text-zinc-200'>My broad research interest is in the areas of <strong className='font-semibold'>artificial intelligence</strong>, <strong className='font-semibold'>machine learning</strong>, and <strong className='font-semibold'>natural language processing</strong>. I am particularly passionate about making <strong className='font-semibold'>large language models</strong> dependable enough to rely on: evaluating how they actually behave, how well they hold up in <strong className='font-semibold'>low-resource and multilingual settings</strong>, and how they can be attacked or made to fail. I am equally interested in how AI can support <strong className='font-semibold'>software engineering</strong> itself, which connects directly to my work in quality assurance.</span>
             </p>
 
             <div className='mb-8 max-w-[375px] md:max-w-[680px]'>
