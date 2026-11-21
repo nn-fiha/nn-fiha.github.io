@@ -21,13 +21,14 @@ const researchItems = [
     supervisor: { name: 'Dr. Israt Jahan', href: SUPERVISORS.israt },
     metrics: [
       { value: '36.7K', label: 'multilingual corpus' },
-      { value: '21', label: 'configs benchmarked' },
-      { value: '91.27%', label: 'BERT-base accuracy' },
+      { value: '16 + 3', label: 'transformers + LLMs' },
+      { value: '90\u219240%', label: 'VADER vs human accuracy' },
     ],
     bullets: [
-      'Built a 36.7K-record multilingual corpus of Twitter and YouTube reactions to a viral generative-AI feature to study public sentiment toward AI-generated art, using machine translation of non-English posts, emoji-aware preprocessing, and VADER-based weak supervision.',
-      'Benchmarked 21 transformer and hybrid Transformer-RNN configurations on accuracy and calibration (ECE). BERT-base performed best (91.27% accuracy on VADER-derived labels), while a lighter 1-layer DistilBERT-BiGRU hybrid nearly matched it (91.12%) with the lowest calibration error of all models.',
-      'Found that accuracy varied by under 3 percentage points across models while calibration error varied more than fourfold, and that 16 of 18 hybrids were worse calibrated than their base transformer.',
+      'Built a 36.7K-record multilingual corpus of YouTube and X reactions to a viral generative-AI feature, and annotated 950 posts for stance (Krippendorff\u2019s \u03b1 = 0.64).',
+      'Showed that the standard lexicon-labeling pipeline measures agreement with the lexicon, not with readers: transformers trained on VADER labels score 86\u201390% against VADER but only 40% against human labels.',
+      'Benchmarked 16 transformer configurations and three open LLMs across about 1,500 training runs; a few-shot LLM given the annotation guidelines reached 68%, against 75% agreement between annotators.',
+      'Found that model confidence cannot be trusted to select posts for human review: lexicon-trained models look well calibrated against their own labels (ECE 0.04) but are 91% confident and 40% correct against human labels, and adding the parent comment raised LLM accuracy on short replies from 26% to 69%.',
     ],
   },
   {
