@@ -7,11 +7,11 @@ import ScholarIcon from '../icons/ScholarIcon'
 const linkClass = 'text-blue-600 dark:text-blue-400 hover:underline font-medium';
 
 const interests = [
-    'Artificial Intelligence',
-    'Machine Learning',
     'Natural Language Processing',
-    'Human-Centered AI',
     'AI in Software Engineering',
+    'Human-Centered AI',
+    'Reliability of Large Language Models',
+    'Low-Resource and Multilingual NLP',
 ];
 
 function Data({ name }) {
@@ -29,7 +29,7 @@ function Data({ name }) {
                 <br /><br />
                 I completed my MSc in Computer Science and Engineering at Jahangirnagar University, where my thesis, <i>Multilingual Sentiment Analysis of Social Media Reactions to OpenAI&rsquo;s Ghibli-Style Image Generation Feature</i>, studied how audiences across different languages responded to a widely discussed generative AI release. It was conducted under the supervision of <a href='https://juniv.edu/teachers/israt' target='_blank' rel='noopener noreferrer' className={linkClass}>Professor Dr. Israt Jahan</a>. Earlier, my undergraduate thesis, <i>Deep Learning Based Bangladeshi Currency Coin Recognition</i>, built to help visually impaired users identify currency, was published at ICREST&rsquo;25. It was conducted under the supervision of <a href='https://scholar.google.com/citations?user=vuqUDk0AAAAJ' target='_blank' rel='noopener noreferrer' className={linkClass}>Professor Md. Golam Moazzam</a>.
                 <br /><br />
-                <span className='block border-l-4 border-blue-500 dark:border-blue-400 pl-4 my-1 text-slate-800 dark:text-zinc-200'>My broad research interest is in the areas of <strong className='font-semibold'>artificial intelligence</strong>, <strong className='font-semibold'>machine learning</strong>, and <strong className='font-semibold'>natural language processing</strong>, with a strong interest in <strong className='font-semibold'>human-centered AI</strong>. I am particularly drawn to how these systems behave in practice: how reliably they work, how people understand and rely on them, and how AI can support <strong className='font-semibold'>software engineering</strong>, which connects directly to my work in quality assurance.</span>
+                <span className='block border-l-4 border-blue-500 dark:border-blue-400 pl-4 my-1 text-slate-800 dark:text-zinc-200'>My broad research interest is in the areas of <strong className='font-semibold'>Natural Language Processing</strong>, <strong className='font-semibold'>AI in Software Engineering</strong>, and <strong className='font-semibold'>Human-Centered AI</strong>. I am particularly drawn to how these systems behave in practice: how reliably they work, how people come to understand and rely on them, and how they can support the way software is built and tested, which connects directly to my work in quality assurance.</span>
             </p>
 
             <div className='mb-8 max-w-[375px] md:max-w-[680px]'>
