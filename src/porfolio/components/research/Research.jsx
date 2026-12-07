@@ -58,7 +58,7 @@ const researchItems = [
   },
   {
     title: 'A Comparative Analysis of Low-Resource Techniques for Named Entity Recognition in Bengali',
-    readMore: 'https://drive.google.com/file/d/16XDP_1N5NKYfeQ_Lflv2XcFNpAlk4dVs/view?usp=sharing',
+    readMore: 'https://drive.google.com/file/d/142Hgs7qT2qmRjmjqru0UwM3WFjVsgv5W/view?usp=drive_link',
     badge: 'M.Sc. course research project (NLP)',
     tone: 'course',
     metrics: [
