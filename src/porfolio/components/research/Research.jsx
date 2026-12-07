@@ -20,15 +20,15 @@ const researchItems = [
     context: 'M.Sc. thesis',
     supervisor: { name: 'Dr. Israt Jahan', href: SUPERVISORS.israt },
     metrics: [
-      { value: '36.7K', label: 'multilingual corpus' },
-      { value: '16 + 3', label: 'transformers + LLMs' },
-      { value: '90\u219240%', label: 'VADER vs human accuracy' },
+      { value: '37K', label: 'multilingual corpus' },
+      { value: '16 + 3', label: 'transformer configs + LLMs' },
+      { value: '90\u219240%', label: 'accuracy: VADER vs human labels' },
     ],
     bullets: [
-      'Built a 36.7K-record multilingual corpus of YouTube and X reactions to a viral generative-AI feature, and annotated 950 posts for stance (Krippendorff\u2019s \u03b1 = 0.64).',
-      'Showed that the standard lexicon-labeling pipeline measures agreement with the lexicon, not with readers: transformers trained on VADER labels score 86\u201390% against VADER but only 40% against human labels.',
-      'Benchmarked 16 transformer configurations and three open LLMs across about 1,500 training runs; a few-shot LLM given the annotation guidelines reached 68%, against 75% agreement between annotators.',
-      'Found that model confidence cannot be trusted to select posts for human review: lexicon-trained models look well calibrated against their own labels (ECE 0.04) but are 91% confident and 40% correct against human labels, and adding the parent comment raised LLM accuracy on short replies from 26% to 69%.',
+      'Built a 37K-post corpus of YouTube and X reactions to a viral generative-AI feature, and led a three-annotator stance annotation of 950 posts (Krippendorff\u2019s \u03b1 = 0.64).',
+      'Showed that the standard lexicon-labeling pipeline measures agreement with the lexicon, not with readers: transformers trained on VADER labels score 85\u201390% against VADER but only 40% against human labels.',
+      'Benchmarked 16 transformer configurations (about 1,500 training runs) and three open LLMs; a few-shot LLM given the annotation guidelines reached 68%, against 75% agreement between annotators, and adding the parent comment raised its accuracy on short replies from 26% to 69%.',
+      'Found that model confidence cannot be trusted to select posts for human review: lexicon-trained models look well calibrated against their own labels (ECE 0.04) but are 91% confident and 40% correct against human labels.',
     ],
   },
   {

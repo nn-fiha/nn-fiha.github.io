@@ -13,7 +13,7 @@ const experiences = [
     bullets: [
       { label: 'AI output evaluation', text: 'Evaluate production AI features including brand detection, transcription, summarisation, sentiment and safety vetting against real content rather than response shape alone, using decoy inputs to measure false positives and logging false negatives with timestamps.' },
       { label: 'NLP system auditing', text: 'Audit translation, sentiment and summarisation across platforms and languages, tracing failures through cloud logs, database queries and API calls to isolate underlying causes and prevent recurrence.' },
-      { label: 'Cross-language SDK testing', text: 'Design and run functional and security suites for a public API across eight official SDKs in Python, TypeScript, Go, Rust, Ruby, C# and Java, comparing each against the OpenAPI specification and reporting divergences in behaviour, types and error handling.' },
+      { label: 'Cross-language SDK testing', text: 'Design and run functional and security suites for a public API across seven official SDKs in Python, TypeScript, Go, Rust, Ruby, C# and Java, comparing each against the OpenAPI specification and reporting divergences in behaviour, types and error handling.' },
       { label: 'Security testing', text: 'Test authentication and integrity paths including key scoping and revocation, cross-tenant access, signed URL expiry and tampering, webhook signature verification and checksum validation on delivered artefacts.' },
       { label: 'Testing, coverage and automation', text: 'Run functional, regression, smoke, sanity and user acceptance testing, maintain a daily Playwright suite in CI, and run a weekly pairwise covering array across search parameters to measure coverage and latency.' },
     ],
