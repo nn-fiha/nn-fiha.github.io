@@ -82,7 +82,8 @@ const Projects = () => {
           {/* on phones the thumbnail sits beside the title and the text spans both columns below */}
           {projects.map((p) => (
             <div key={p.title} className='py-7 first:pt-0 last:pb-0 text-left grid grid-cols-[88px_1fr] gap-x-4 md:grid-cols-[112px_1fr] md:gap-x-8'>
-              <div>
+              {/* spans both rows from md up so a tall thumbnail does not stretch the title row */}
+              <div className='md:row-span-2'>
                 <div className='w-[88px] md:w-28 rounded-lg border border-slate-200 dark:border-ink-line bg-white dark:bg-ink-raised p-1.5 overflow-hidden'>
                   <img
                     src={process.env.PUBLIC_URL + '/images/' + p.image}
