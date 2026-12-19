@@ -49,16 +49,19 @@ const Experience = () => {
           {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
           {experiences.map((exp, idx) => (
             <div key={idx} className='py-8 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[200px_1fr] md:gap-10'>
-              <div>
+              {/* logo sits beside the dates on phones, above them from md up */}
+              <div className='flex items-center gap-3 md:block'>
                 {exp.logo && (
-                  <div className='w-11 h-11 mb-3 rounded-md bg-white dark:bg-ink-raised border border-slate-100 dark:border-ink-line flex items-center justify-center p-1.5 overflow-hidden'>
+                  <div className='shrink-0 w-11 h-11 md:mb-3 rounded-md bg-white dark:bg-ink-raised border border-slate-100 dark:border-ink-line flex items-center justify-center p-1.5 overflow-hidden'>
                     <img src={exp.logo} alt={exp.company} className='max-w-full max-h-full object-contain' />
                   </div>
                 )}
-                <p className='text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400'>{exp.period}</p>
-                <p className='mt-1.5 text-[13px] text-slate-500 dark:text-zinc-400'>
-                  {exp.location}{exp.remote && ' (remote)'}
-                </p>
+                <div className='min-w-0'>
+                  <p className='text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400'>{exp.period}</p>
+                  <p className='mt-1 md:mt-1.5 text-[13px] text-slate-500 dark:text-zinc-400'>
+                    {exp.location}{exp.remote && ' (remote)'}
+                  </p>
+                </div>
               </div>
 
               <div className='mt-4 md:mt-0'>

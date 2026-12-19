@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 const news = [
   {
@@ -36,7 +36,13 @@ const news = [
   },
 ]
 
+// phones show this many entries before the "see more" link; desktop shows all
+const MOBILE_VISIBLE = 5
+
 const News = () => {
+  const [expanded, setExpanded] = useState(false)
+  const hidden = news.length - MOBILE_VISIBLE
+
   return (
     <section id='news' className='p-8 mb-4 md:mb-8'>
       <div className='max-w-5xl mx-auto md:px-8'>
@@ -48,7 +54,12 @@ const News = () => {
       <div className='max-w-3xl mx-auto'>
         <ul className='border-l border-slate-200 dark:border-ink-line'>
           {news.map((item, idx) => (
-            <li key={idx} className='relative list-none pl-6 pb-6 last:pb-0 text-left'>
+            <li
+              key={idx}
+              className={`relative list-none pl-6 pb-6 last:pb-0 text-left ${
+                idx >= MOBILE_VISIBLE && !expanded ? 'hidden md:list-item' : ''
+              }`}
+            >
               <span className='absolute -left-[4.5px] top-2 w-2 h-2 rounded-full bg-slate-300 dark:bg-zinc-600' />
               {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
               <div className='md:flex md:gap-5'>
@@ -66,6 +77,21 @@ const News = () => {
             </li>
           ))}
         </ul>
+
+        {hidden > 0 && (
+          <div className='md:hidden pl-6 mt-4 text-left'>
+            <button
+              type='button'
+              onClick={() => setExpanded((v) => !v)}
+              className='group inline-flex items-center gap-1 text-sm font-medium text-blue-600 dark:text-blue-400'
+            >
+              <span className='group-hover:underline'>
+                {expanded ? 'See less' : `See ${hidden} more`}
+              </span>
+              <i className={`bx bx-chevron-down text-base transition-transform ${expanded ? 'rotate-180' : ''}`}></i>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

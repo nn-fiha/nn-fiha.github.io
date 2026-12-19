@@ -77,10 +77,11 @@ const Projects = () => {
       <div className='max-w-5xl mx-auto md:px-8'>
         <div className='divide-y divide-slate-200 dark:divide-ink-line'>
           {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
+          {/* on phones the thumbnail sits beside the title and the text spans both columns below */}
           {projects.map((p) => (
-            <div key={p.title} className='py-7 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-8'>
+            <div key={p.title} className='py-7 first:pt-0 last:pb-0 text-left grid grid-cols-[88px_1fr] gap-x-4 md:grid-cols-[112px_1fr] md:gap-x-8'>
               <div>
-                <div className='w-28 rounded-lg border border-slate-200 dark:border-ink-line bg-white dark:bg-ink-raised p-1.5 overflow-hidden'>
+                <div className='w-[88px] md:w-28 rounded-lg border border-slate-200 dark:border-ink-line bg-white dark:bg-ink-raised p-1.5 overflow-hidden'>
                   <img
                     src={process.env.PUBLIC_URL + '/images/' + p.image}
                     alt={p.title}
@@ -89,7 +90,7 @@ const Projects = () => {
                 </div>
               </div>
 
-              <div className='mt-4 md:mt-0'>
+              <div>
                 <div className='md:flex md:items-start md:justify-between md:gap-4'>
                   <h3 className='text-base md:text-lg font-semibold leading-snug text-slate-900 dark:text-white'>
                     {p.title}
@@ -109,7 +110,10 @@ const Projects = () => {
                     )}
                   </div>
                 </div>
+              </div>
 
+              {/* chips and description get the full width on phones */}
+              <div className='col-span-2 md:col-span-1 md:col-start-2 mt-3 md:mt-0'>
                 {p.stack && (
                   <div className='flex flex-wrap gap-1.5 mt-2'>
                     {p.stack.map((t) => (
