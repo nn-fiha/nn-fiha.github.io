@@ -97,14 +97,18 @@ const Research = () => {
   const [openCitation, setOpenCitation] = useState(null)
 
   return (
-    <section id='research' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Research Experience</h2>
+    <section id='research' className='p-8 mb-4 md:mb-8'>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <h2 className='text-2xl font-bold text-left dark:text-white mb-7'>Research Experience</h2>
+      </div>
+
+      <div className='max-w-5xl mx-auto md:px-8 border-t border-slate-200 dark:border-ink-line mb-10'></div>
 
       <div className='max-w-5xl mx-auto md:px-8'>
         <div className='divide-y divide-slate-200 dark:divide-ink-line'>
           {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
           {researchItems.map((item, idx) => (
-            <div key={idx} className='py-8 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-5'>
+            <div key={idx} className='py-8 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-8'>
               <div>
                 <p className='text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400'>{item.context}</p>
                 {item.image && (

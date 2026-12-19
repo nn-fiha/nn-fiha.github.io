@@ -18,13 +18,14 @@ function Data({ name }) {
     return (
         <div className='-ml-24 md:ml-[1%]'>
             <h1 className='text-left mb-2 text-3xl font-bold dark:text-white'>{name}</h1>
-            <div className='flex flex-wrap items-center gap-3 mb-6 text-slate-600 dark:text-zinc-400'>
-                <span className='inline-block w-10 h-px bg-slate-400 dark:bg-zinc-500'></span>
-                <span className='text-sm font-medium tracking-wide uppercase'>SQA Engineer</span>
-                <span className='hidden md:inline text-slate-300 dark:text-zinc-600'>&middot;</span>
-                <span className='text-sm font-medium tracking-wide uppercase'>Prospective PhD Student</span>
+            {/* the rule is dropped on phones so the two labels fit on one line */}
+            <div className='flex flex-wrap items-center gap-2 md:gap-3 mb-6 text-slate-600 dark:text-zinc-400'>
+                <span className='hidden md:inline-block w-10 h-px bg-slate-400 dark:bg-zinc-500'></span>
+                <span className='text-xs md:text-sm font-medium tracking-wide uppercase'>SQA Engineer</span>
+                <span className='text-slate-300 dark:text-zinc-600'>&middot;</span>
+                <span className='text-xs md:text-sm font-medium tracking-wide uppercase'>Prospective PhD Student</span>
             </div>
-            <p className='text-justify mb-8 max-w-[375px] md:max-w-[680px] text-sm text-slate-800 dark:text-zinc-200'>
+            <p className='text-justify hyphens-auto mb-8 max-w-[375px] md:max-w-[680px] text-sm text-slate-800 dark:text-zinc-200'>
                 I am a Software Quality Assurance Engineer at <a href='https://www.hellozelf.com/' target='_blank' rel='noopener noreferrer' className={linkClass}>Zelf AI</a>, where I contribute to enhancing software quality and ensuring the delivery of efficient and reliable systems. Being detail-oriented and a good communicator, I enjoy solving problems alongside developers, analysts, and stakeholders.
                 <br /><br />
                 <span className='block border-l-4 border-blue-500 dark:border-blue-400 pl-4 my-1 text-slate-800 dark:text-zinc-200'>My broad research interest is in the areas of <strong className='font-semibold'>Natural Language Processing</strong>, <strong className='font-semibold'>AI in Software Engineering</strong>, and <strong className='font-semibold'>Human-Centered AI</strong>. I am particularly drawn to how these systems behave in practice: how reliably they work, how people come to understand and rely on them, and how they can support the way software is built and tested, which connects directly to my work in quality assurance.</span>

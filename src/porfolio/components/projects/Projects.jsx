@@ -67,14 +67,18 @@ const linkClass =
 
 const Projects = () => {
   return (
-    <section id='projects' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Projects</h2>
+    <section id='projects' className='p-8 mb-4 md:mb-8'>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <h2 className='text-2xl font-bold text-left dark:text-white mb-7'>Projects</h2>
+      </div>
+
+      <div className='max-w-5xl mx-auto md:px-8 border-t border-slate-200 dark:border-ink-line mb-10'></div>
 
       <div className='max-w-5xl mx-auto md:px-8'>
         <div className='divide-y divide-slate-200 dark:divide-ink-line'>
           {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
           {projects.map((p) => (
-            <div key={p.title} className='py-7 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-5'>
+            <div key={p.title} className='py-7 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-8'>
               <div>
                 <div className='w-28 rounded-lg border border-slate-200 dark:border-ink-line bg-white dark:bg-ink-raised p-1.5 overflow-hidden'>
                   <img
@@ -86,11 +90,11 @@ const Projects = () => {
               </div>
 
               <div className='mt-4 md:mt-0'>
-                <div className='flex items-start justify-between gap-4'>
+                <div className='md:flex md:items-start md:justify-between md:gap-4'>
                   <h3 className='text-base md:text-lg font-semibold leading-snug text-slate-900 dark:text-white'>
                     {p.title}
                   </h3>
-                  <div className='flex shrink-0 gap-4 pt-0.5'>
+                  <div className='flex shrink-0 gap-4 mt-1.5 md:mt-0 md:pt-0.5'>
                     {p.github && (
                       <a href={p.github} target='_blank' rel='noopener noreferrer' className={linkClass}>
                         <span className='group-hover:underline'>GitHub</span>

@@ -37,8 +37,12 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <section id='experience' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Work Experience</h2>
+    <section id='experience' className='p-8 mb-4 md:mb-8'>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <h2 className='text-2xl font-bold text-left dark:text-white mb-7'>Work Experience</h2>
+      </div>
+
+      <div className='max-w-5xl mx-auto md:px-8 border-t border-slate-200 dark:border-ink-line mb-10'></div>
 
       <div className='max-w-5xl mx-auto md:px-8'>
         <div className='divide-y divide-slate-200 dark:divide-ink-line'>

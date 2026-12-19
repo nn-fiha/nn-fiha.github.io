@@ -35,14 +35,18 @@ const Publications = () => {
   const [citation, setCitation] = useState(null);
 
   return (
-    <section id='publications' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Publications</h2>
+    <section id='publications' className='p-8 mb-4 md:mb-8'>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <h2 className='text-2xl font-bold text-left dark:text-white mb-7'>Publications</h2>
+      </div>
+
+      <div className='max-w-5xl mx-auto md:px-8 border-t border-slate-200 dark:border-ink-line mb-10'></div>
 
       <div className='max-w-5xl mx-auto md:px-8'>
         <div className='divide-y divide-slate-200 dark:divide-ink-line'>
           {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
           {publications.map((pub, idx) => (
-            <div key={idx} className='py-8 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-5'>
+            <div key={idx} className='py-8 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-8'>
               <div>
                 <span className='inline-block px-3 py-1 rounded-md bg-blue-600 dark:bg-blue-500 text-white text-xs font-bold'>
                   {pub.venue}
