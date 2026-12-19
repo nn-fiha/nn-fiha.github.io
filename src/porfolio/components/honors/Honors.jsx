@@ -35,9 +35,12 @@ const Honors = () => {
         <h2 className='text-2xl font-bold text-left dark:text-white mb-7'>Honors and Awards</h2>
       </div>
 
-      <div className='max-w-5xl mx-auto md:px-8 border-t border-slate-200 dark:border-ink-line mb-10'></div>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <div className='border-t border-slate-200 dark:border-ink-line mb-10'></div>
+      </div>
 
-      <div className='max-w-3xl mx-auto'>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <div>
         <ul className='divide-y divide-slate-200 dark:divide-ink-line'>
           {honors.map((item, idx) => (
             <li key={idx} className='list-none py-4 first:pt-0 last:pb-0 text-left'>
@@ -52,6 +55,7 @@ const Honors = () => {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   )

@@ -40,7 +40,9 @@ const Skills = () => {
         <h2 className='text-2xl font-bold text-left dark:text-white mb-7'>Skills &amp; Technologies</h2>
       </div>
 
-      <div className='max-w-5xl mx-auto md:px-8 border-t border-slate-200 dark:border-ink-line mb-10'></div>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <div className='border-t border-slate-200 dark:border-ink-line mb-10'></div>
+      </div>
 
       <div className='max-w-5xl mx-auto md:px-8 grid gap-8 md:gap-x-12 md:grid-cols-2 text-left'>
         {skillCategories.map((cat) => (

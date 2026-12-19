@@ -72,7 +72,9 @@ const Projects = () => {
         <h2 className='text-2xl font-bold text-left dark:text-white mb-7'>Projects</h2>
       </div>
 
-      <div className='max-w-5xl mx-auto md:px-8 border-t border-slate-200 dark:border-ink-line mb-10'></div>
+      <div className='max-w-5xl mx-auto md:px-8'>
+        <div className='border-t border-slate-200 dark:border-ink-line mb-10'></div>
+      </div>
 
       <div className='max-w-5xl mx-auto md:px-8'>
         <div className='divide-y divide-slate-200 dark:divide-ink-line'>
