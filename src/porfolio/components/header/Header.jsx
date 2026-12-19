@@ -8,7 +8,6 @@ import GraduationCapIcon from "../icons/GraduationCapIcon";
 // Single source of truth for the nav; rendered as a slide-in drawer on mobile.
 const navLinks = [
   { href: '#home', label: 'Home', icon: 'bx bx-home-alt' },
-  { href: '#news', label: 'News', icon: 'bx bx-news' },
   { href: '#experience', label: 'Experience', icon: 'bx bx-briefcase' },
   { href: '#education', label: 'Education', Svg: GraduationCapIcon },
   { href: '#publications', label: 'Publications', icon: 'bx bx-book-content' },

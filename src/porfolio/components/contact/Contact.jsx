@@ -53,8 +53,7 @@ const Contact = () => {
   return (
     <section id='contact' className='p-8 mb-10 md:mb-20'>
       <ToastContainer />
-      <h2 className='text-2xl font-bold text-center dark:text-white'>Get in Touch</h2>
-      <span className='block text-xs text-gray-500 dark:text-zinc-400 text-center mb-12'>My Contact</span>
+      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Get in Touch</h2>
 
       <div className='max-w-5xl mx-auto md:px-8'>
         <div className='grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12'>

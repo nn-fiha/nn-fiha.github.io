@@ -16,6 +16,7 @@ const researchItems = [
   {
     title: 'Multilingual Sentiment Analysis of Social Media Reactions to OpenAI’s Ghibli-Style Image Generation Feature',
     badge: 'Manuscript in preparation',
+    image: 'thesis-overview.png',
     tone: 'progress',
     context: 'M.Sc. thesis',
     supervisor: { name: 'Dr. Israt Jahan', href: SUPERVISORS.israt },
@@ -34,6 +35,7 @@ const researchItems = [
   {
     title: 'Deep Learning Based Bangladeshi Currency Coin Recognition',
     badge: 'Published · ICREST 2025, IEEE Xplore',
+    image: 'coin-detection.jpg',
     tone: 'published',
     href: 'https://ieeexplore.ieee.org/abstract/document/10914454',
     context: 'B.Sc. thesis',
@@ -59,8 +61,8 @@ const researchItems = [
   {
     title: 'A Comparative Analysis of Low-Resource Techniques for Named Entity Recognition in Bengali',
     readMore: 'https://drive.google.com/file/d/142Hgs7qT2qmRjmjqru0UwM3WFjVsgv5W/view?usp=drive_link',
-    badge: 'M.Sc. course research project (NLP)',
-    tone: 'course',
+    context: 'M.Sc. course project (NLP)',
+    image: 'ner-results.jpg',
     metrics: [
       { value: '25K', label: 'sentence dataset' },
       { value: '4', label: 'models compared' },
@@ -74,8 +76,8 @@ const researchItems = [
   {
     title: 'Cyberbullying Detection on Social Media Platforms Using Machine Learning',
     readMore: 'https://drive.google.com/file/d/1Y_zHNk9VciuekiREZfN-sJZPCv5JWCTD/view?usp=sharing',
-    badge: 'B.Sc. course research project (ML)',
-    tone: 'course',
+    context: 'B.Sc. course project (ML)',
+    image: 'cyber-accuracy.png',
     metrics: [
       { value: '16K', label: 'comments relabeled' },
       { value: '4', label: 'classifiers compared' },
@@ -88,112 +90,107 @@ const researchItems = [
   },
 ]
 
+const actionClass =
+  'inline-flex items-center px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide rounded border border-slate-300 dark:border-zinc-600 text-slate-700 dark:text-zinc-300 hover:bg-slate-900 hover:text-white hover:border-slate-900 dark:hover:bg-zinc-100 dark:hover:text-zinc-900 dark:hover:border-zinc-100 transition-colors'
+
 const Research = () => {
   const [openCitation, setOpenCitation] = useState(null)
 
   return (
     <section id='research' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white'>Research Experience</h2>
-      <span className='block text-xs text-gray-500 dark:text-zinc-400 text-center mb-12'>Theses &amp; Projects</span>
+      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Research Experience</h2>
 
       <div className='max-w-5xl mx-auto md:px-8'>
-        <div className='relative md:pl-10 md:before:content-[""] md:before:absolute md:before:left-2 md:before:top-2 md:before:bottom-2 md:before:w-0.5 md:before:bg-slate-200 md:dark:before:bg-zinc-700'>
+        <div className='divide-y divide-slate-200 dark:divide-ink-line'>
+          {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
           {researchItems.map((item, idx) => (
-            <div key={idx} className='relative mb-8 last:mb-0'>
-              <span className='hidden md:block absolute -left-[34px] top-6 w-3.5 h-3.5 rounded-full bg-slate-600 dark:bg-zinc-400 ring-4 ring-white dark:ring-ink-page shadow'></span>
+            <div key={idx} className='py-8 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[112px_1fr] md:gap-5'>
+              <div>
+                <p className='text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400'>{item.context}</p>
+                {item.image && (
+                  <div className='mt-3 w-28 rounded-lg border border-slate-200 dark:border-ink-line bg-white dark:bg-ink-raised p-1.5 overflow-hidden'>
+                    <img src={process.env.PUBLIC_URL + '/images/' + item.image} alt={item.title} className='w-full object-contain' />
+                  </div>
+                )}
+              </div>
 
-              <div className='border-l-4 border-s-slate-600 dark:border-s-zinc-400 bg-white dark:bg-ink-card shadow-md rounded-lg p-5 hover:shadow-lg transition-shadow text-left'>
-                <h3 className='font-semibold text-base md:text-lg leading-snug dark:text-white'>
+              <div className='mt-4 md:mt-0'>
+                <h3 className='font-semibold text-base md:text-lg leading-snug'>
                   {item.href ? (
-                    <a href={item.href} target='_blank' rel='noopener noreferrer' className='text-blue-600 dark:text-blue-400 hover:underline'>
+                    <a href={item.href} target='_blank' rel='noopener noreferrer' className='text-slate-900 dark:text-white hover:underline'>
                       {item.title}
                     </a>
                   ) : (
-                    item.title
+                    <span className='text-slate-900 dark:text-white'>{item.title}</span>
                   )}
                 </h3>
 
-                <div className='flex flex-wrap items-center gap-x-2 gap-y-2 mt-3'>
-                  <span className={`inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full ring-1 ${badgeTone[item.tone]}`}>
-                    {item.badge}
-                  </span>
-                  {item.context && (
-                    <span className='text-sm text-slate-800 dark:text-zinc-300'>
-                      {item.context}
-                      {item.supervisor && (
-                        <>
-                          {' '}&mdash; supervised by{' '}
-                          <a href={item.supervisor.href} target='_blank' rel='noopener noreferrer' className='text-blue-600 dark:text-blue-400 hover:underline font-medium'>
-                            {item.supervisor.name}
-                          </a>
-                        </>
-                      )}
-                    </span>
-                  )}
-                </div>
+                {(item.badge || item.supervisor) && (
+                  <div className='flex flex-wrap items-center gap-x-2 gap-y-2 mt-2'>
+                    {item.badge && (
+                      <span className={`inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full ring-1 ${badgeTone[item.tone]}`}>
+                        {item.badge}
+                      </span>
+                    )}
+                    {item.supervisor && (
+                      <span className='text-sm text-slate-500 dark:text-zinc-400'>
+                        Supervised by{' '}
+                        <a href={item.supervisor.href} target='_blank' rel='noopener noreferrer' className='text-blue-600 dark:text-blue-400 hover:underline font-medium'>
+                          {item.supervisor.name}
+                        </a>
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 {item.authors && (
-                  <p className='mt-3 text-sm text-slate-800 dark:text-zinc-300'>
+                  <p className='mt-2 text-sm text-slate-700 dark:text-zinc-300'>
                     {item.authors.map((a, i) => (
                       <React.Fragment key={a}>
-                        {a === 'Nurun Nahar Fiha' ? <strong className='dark:text-white'>{a}</strong> : a}
+                        {a === 'Nurun Nahar Fiha' ? <strong className='text-slate-900 dark:text-white'>{a}</strong> : a}
                         {i < item.authors.length - 1 ? ', ' : '. '}
                       </React.Fragment>
                     ))}
-                    <i className='text-xs text-slate-600 dark:text-zinc-400'>{item.venue}</i>
+                    <i className='text-xs text-slate-500 dark:text-zinc-400'>{item.venue}</i>
                   </p>
                 )}
 
                 {item.metrics && (
-                  <div className='grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4'>
+                  <p className='mt-3 text-[13px] text-slate-500 dark:text-zinc-400'>
                     {item.metrics.map((m, i) => (
-                      <div key={i} className='rounded-lg bg-slate-50 dark:bg-ink-raised/60 px-3 py-2.5 text-center'>
-                        <p className='text-base font-bold text-slate-900 dark:text-white leading-none'>{m.value}</p>
-                        <p className='mt-1 text-[11px] font-medium text-slate-500 dark:text-zinc-400 leading-tight'>{m.label}</p>
-                      </div>
+                      <React.Fragment key={i}>
+                        {i > 0 && <span className='mx-2 text-slate-300 dark:text-zinc-600'>&middot;</span>}
+                        <strong className='font-semibold text-slate-900 dark:text-white'>{m.value}</strong> {m.label}
+                      </React.Fragment>
                     ))}
-                  </div>
+                  </p>
                 )}
 
-                <ul className='mt-4 space-y-2 text-sm text-slate-800 dark:text-zinc-300'>
+                <ul className='mt-4 space-y-3'>
                   {item.bullets.map((b, i) => (
-                    <li key={i} className='flex gap-2 text-justify'>
-                      <i className='bx bx-chevron-right text-base shrink-0 mt-0.5 text-slate-500 dark:text-zinc-400'></i>
-                      <span>{b}</span>
+                    <li key={i} className='flex gap-3'>
+                      <span className='shrink-0 w-1 h-1 rounded-full bg-slate-400 dark:bg-zinc-600 mt-[9px]'></span>
+                      <span className='text-sm leading-relaxed text-slate-700 dark:text-zinc-300'>{b}</span>
                     </li>
                   ))}
                 </ul>
 
                 {(item.bibtex || item.href || item.readMore) && (
-                  <div className='flex flex-wrap justify-end gap-2 mt-5'>
-                    {item.bibtex && (
-                      <button
-                        onClick={() => setOpenCitation(idx)}
-                        type='button'
-                        className='inline-flex items-center gap-1.5 border border-green-700 text-green-700 dark:border-green-400 dark:text-green-400 px-3 py-1 text-xs rounded-md hover:bg-green-700 hover:text-white dark:hover:bg-green-500 dark:hover:text-white transition-colors'
-                      >
-                        <i className='bx bxs-quote-single-right'></i> Citation
-                      </button>
-                    )}
+                  <div className='flex flex-wrap gap-2 mt-4'>
                     {item.href && (
-                      <a
-                        href={item.href}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='inline-flex items-center gap-1.5 border border-blue-700 text-blue-700 dark:border-blue-400 dark:text-blue-400 px-3 py-1 text-xs rounded-md hover:bg-blue-700 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-colors'
-                      >
-                        <i className='bx bx-link'></i> Source
+                      <a href={item.href} target='_blank' rel='noopener noreferrer' className={actionClass}>
+                        Source
                       </a>
                     )}
                     {item.readMore && (
-                      <a
-                        href={item.readMore}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='inline-flex items-center gap-1.5 border border-slate-400 text-slate-700 dark:border-zinc-500 dark:text-zinc-300 px-3 py-1 text-xs rounded-md hover:bg-slate-700 hover:text-white dark:hover:bg-zinc-200 dark:hover:text-zinc-900 transition-colors'
-                      >
-                        <i className='bx bx-file'></i> Read more
+                      <a href={item.readMore} target='_blank' rel='noopener noreferrer' className={actionClass}>
+                        Read more
                       </a>
+                    )}
+                    {item.bibtex && (
+                      <button type='button' onClick={() => setOpenCitation(idx)} className={actionClass}>
+                        Bib
+                      </button>
                     )}
                   </div>
                 )}

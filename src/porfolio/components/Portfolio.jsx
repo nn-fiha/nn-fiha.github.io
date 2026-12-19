@@ -11,6 +11,7 @@ import Experience from "./experience/Experience";
 import Research from "./research/Research";
 import Publications from "./publications/Publications";
 import News from "./news/News";
+import Honors from "./honors/Honors";
 
 function Portfolio() {
     return (
@@ -24,6 +25,7 @@ function Portfolio() {
        <Research/>
        <Skills />
        <Projects/>
+       <Honors/>
        <Contact />
        <Footer/>
       </div>

@@ -4,7 +4,7 @@ const educationItems = [
   {
     period: '2024 - 2026',
     level: 'M.Sc.',
-    degree: 'Master of Science (Eng.) in Computer Science and Engineering',
+    degree: 'Master of Science in Computer Science and Engineering',
     institution: 'Jahangirnagar University',
     location: 'Savar, Dhaka',
     cgpa: '3.83',
@@ -15,7 +15,7 @@ const educationItems = [
   {
     period: '2019 - 2024',
     level: 'B.Sc.',
-    degree: 'Bachelor of Science (Eng.) in Computer Science and Engineering',
+    degree: 'Bachelor of Science in Computer Science and Engineering',
     institution: 'Jahangirnagar University',
     location: 'Savar, Dhaka',
     cgpa: '3.69',
@@ -25,49 +25,35 @@ const educationItems = [
   },
 ]
 
-const Stat = ({ value, unit, label }) => (
-  <div className='flex-1 rounded-lg bg-slate-50 dark:bg-ink-raised/60 px-3 py-3 text-center'>
-    <p className='text-xl font-bold text-slate-900 dark:text-white leading-none'>
-      {value}
-      {unit && <span className='text-xs font-medium text-slate-500 dark:text-zinc-400'>{unit}</span>}
-    </p>
-    <p className='mt-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-zinc-400'>{label}</p>
-  </div>
-)
-
 const Education = () => {
   return (
     <section id='education' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white'>Educational Background</h2>
-      <span className='block text-xs text-gray-500 dark:text-zinc-400 text-center mb-12'>Institutions</span>
+      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Educational Background</h2>
 
       <div className='max-w-5xl mx-auto md:px-8'>
-        <div className='grid gap-6 md:grid-cols-2'>
+        {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
+        <div className='grid gap-8 md:gap-0 md:grid-cols-2 md:divide-x md:divide-slate-200 md:dark:divide-ink-line'>
           {educationItems.map((item, idx) => (
-            <div
-              key={idx}
-              className='flex flex-col rounded-xl border border-slate-200 dark:border-ink-line bg-white dark:bg-ink-card p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all text-left'
-            >
-              <div className='flex items-center justify-between gap-3 mb-4'>
-                <span className='inline-flex items-center justify-center w-12 h-12 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-bold'>
-                  {item.level}
-                </span>
-                <span className='inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-zinc-300 bg-slate-100 dark:bg-ink-raised px-3 py-1 rounded-full whitespace-nowrap'>
-                  <i className='bx bx-calendar'></i>
-                  {item.period}
-                </span>
-              </div>
-
-              <h3 className='font-semibold text-base leading-snug text-slate-900 dark:text-white'>{item.degree}</h3>
-              <p className='mt-1.5 text-sm text-slate-800 dark:text-zinc-300'>
-                {item.institution}
-                <span className='text-slate-500 dark:text-zinc-400'> · {item.location}</span>
+            <div key={idx} className='flex flex-col text-left md:px-8 md:first:pl-0 md:last:pr-0'>
+              <p className='text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400'>
+                {item.level}
+                <span className='mx-2 text-slate-300 dark:text-zinc-600'>&middot;</span>
+                {item.period}
               </p>
 
-              <div className='flex gap-3 mt-5 pt-5 border-t border-slate-100 dark:border-ink-line'>
-                <Stat value={item.cgpa} unit={`/${item.scale}`} label='CGPA' />
-                <Stat value={item.rank} unit={` of ${item.cohort}`} label='Class position' />
-              </div>
+              <h3 className='mt-3 font-semibold text-base leading-snug text-slate-900 dark:text-white'>{item.degree}</h3>
+              <p className='mt-1.5 text-sm text-slate-800 dark:text-zinc-300'>
+                {item.institution}
+                <span className='text-slate-500 dark:text-zinc-400'> &middot; {item.location}</span>
+              </p>
+
+              <p className='mt-3 text-[13px] text-slate-500 dark:text-zinc-400'>
+                <strong className='font-semibold text-slate-900 dark:text-white'>{item.cgpa}</strong>
+                {` / ${item.scale} CGPA`}
+                <span className='mx-2 text-slate-300 dark:text-zinc-600'>&middot;</span>
+                <strong className='font-semibold text-slate-900 dark:text-white'>{item.rank}</strong>
+                {` of ${item.cohort} in class`}
+              </p>
             </div>
           ))}
         </div>

@@ -22,7 +22,7 @@ const experiences = [
     role: 'Junior SQA Engineer',
     company: 'Dynamic Solution Innovators (DSi)',
     companyUrl: 'https://www.dsinnovators.com/',
-    location: 'Mohakhali, Dhaka',
+    location: 'Dhaka, Bangladesh',
     period: 'April 2024 – Dec 2024',
     logo: 'https://www.openrefactory.com/wp-content/uploads/2020/01/DSI-Logo-1.png',
     project: 'KeyPleaz — a USA-based app connecting Real Estate Agents instantly.',
@@ -38,52 +38,38 @@ const experiences = [
 const Experience = () => {
   return (
     <section id='experience' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white'>Work Experience</h2>
-      <span className='block text-xs text-gray-500 dark:text-zinc-400 text-center mb-12'>Companies</span>
+      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>Work Experience</h2>
 
       <div className='max-w-5xl mx-auto md:px-8'>
-        <div className='relative md:pl-10 md:before:content-[""] md:before:absolute md:before:left-2 md:before:top-2 md:before:bottom-2 md:before:w-0.5 md:before:bg-slate-200 md:dark:before:bg-zinc-700'>
+        <div className='divide-y divide-slate-200 dark:divide-ink-line'>
+          {/* stacks on phones; this project sets the sm breakpoint to 350px, so switch at md */}
           {experiences.map((exp, idx) => (
-            <div key={idx} className='relative mb-8 last:mb-0'>
-              <span className={`hidden md:block absolute -left-[36px] top-6 w-4 h-4 rounded-full ring-4 ring-white dark:ring-ink-page shadow ${exp.current ? 'bg-blue-600 dark:bg-blue-400' : 'bg-white dark:bg-ink-card border-2 border-slate-300 dark:border-zinc-600'}`}></span>
-
-              <div className={`border-l-4 bg-white dark:bg-ink-card shadow-md rounded-lg p-6 hover:shadow-lg transition-shadow text-left ${exp.current ? 'border-s-blue-600 dark:border-s-blue-400' : 'border-s-slate-300 dark:border-s-zinc-600'}`}>
-                <div className='flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4'>
-                  <div className='flex items-start gap-4 flex-1 min-w-0'>
-                    {exp.logo && (
-                      <div className='hidden md:flex shrink-0 w-14 h-14 rounded-md bg-white dark:bg-ink-raised border border-slate-100 dark:border-ink-line items-center justify-center p-2 overflow-hidden'>
-                        <img src={exp.logo} alt={exp.company} className='max-w-full max-h-full object-contain' />
-                      </div>
-                    )}
-                    <div className='min-w-0'>
-                      <h3 className='text-lg font-semibold dark:text-white leading-snug'>{exp.role}</h3>
-                      <p className='text-sm mt-1'>
-                        <a href={exp.companyUrl} target='_blank' rel='noopener noreferrer' className='text-blue-600 dark:text-blue-400 hover:underline font-medium'>
-                          {exp.company}
-                        </a>
-                        <span className='text-gray-600 dark:text-zinc-400'> · {exp.location}{exp.remote && ' · Remote'}</span>
-                      </p>
-                    </div>
+            <div key={idx} className='py-8 first:pt-0 last:pb-0 text-left md:grid md:grid-cols-[200px_1fr] md:gap-10'>
+              <div>
+                {exp.logo && (
+                  <div className='w-11 h-11 mb-3 rounded-md bg-white dark:bg-ink-raised border border-slate-100 dark:border-ink-line flex items-center justify-center p-1.5 overflow-hidden'>
+                    <img src={exp.logo} alt={exp.company} className='max-w-full max-h-full object-contain' />
                   </div>
-                  <div className='flex flex-wrap items-center gap-2 self-start'>
-                    {exp.current && (
-                      <span className='inline-flex items-center gap-1.5 bg-blue-600 text-white dark:bg-blue-500 text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full whitespace-nowrap'>
-                        <span className='w-1.5 h-1.5 rounded-full bg-white animate-pulse'></span>
-                        Current
-                      </span>
-                    )}
-                    <span className='inline-flex items-center gap-1 bg-slate-100 dark:bg-ink-raised text-slate-700 dark:text-zinc-200 text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap'>
-                      <i className='bx bx-calendar'></i>
-                      {exp.period}
-                    </span>
-                  </div>
-                </div>
+                )}
+                <p className='text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400'>{exp.period}</p>
+                <p className='mt-1.5 text-[13px] text-slate-500 dark:text-zinc-400'>
+                  {exp.location}{exp.remote && ' (remote)'}
+                </p>
+              </div>
 
-                <ul className='space-y-2 text-sm text-slate-800 dark:text-zinc-300'>
+              <div className='mt-4 md:mt-0'>
+                <h3 className='text-lg font-bold leading-snug text-slate-900 dark:text-white'>
+                  <a href={exp.companyUrl} target='_blank' rel='noopener noreferrer' className='hover:underline'>
+                    {exp.company}
+                  </a>
+                </h3>
+                <p className='mt-1 text-sm text-slate-500 dark:text-zinc-400'>{exp.role}</p>
+
+                <ul className='mt-4 space-y-3'>
                   {exp.bullets.map((b, i) => (
-                    <li key={i} className='flex gap-2'>
-                      <i className='bx bx-check text-base text-slate-500 dark:text-zinc-400 mt-0.5 shrink-0'></i>
-                      <span>
+                    <li key={i} className='flex gap-3'>
+                      <span className='shrink-0 w-1 h-1 rounded-full bg-slate-400 dark:bg-zinc-600 mt-[9px]'></span>
+                      <span className='text-sm leading-relaxed text-slate-700 dark:text-zinc-300'>
                         {b.label ? (
                           <>
                             <strong className='font-semibold text-slate-900 dark:text-white'>{b.label}:</strong> {b.text}
@@ -97,8 +83,8 @@ const Experience = () => {
                 </ul>
 
                 {exp.project && (
-                  <p className='mt-4 pt-4 border-t border-slate-100 dark:border-ink-line text-sm text-slate-800 dark:text-zinc-400'>
-                    <span className='font-semibold text-slate-700 dark:text-zinc-200'>Key Project: </span>
+                  <p className='mt-4 text-[13px] text-slate-500 dark:text-zinc-400'>
+                    <span className='font-semibold text-slate-700 dark:text-zinc-200'>Key project: </span>
                     {exp.project}
                   </p>
                 )}

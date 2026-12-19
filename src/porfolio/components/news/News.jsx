@@ -39,8 +39,7 @@ const news = [
 const News = () => {
   return (
     <section id='news' className='p-8 mb-10 md:mb-20'>
-      <h2 className='text-2xl font-bold text-center dark:text-white'>News</h2>
-      <span className='block text-xs text-gray-500 dark:text-zinc-400 text-center mb-12'>Recent updates</span>
+      <h2 className='text-2xl font-bold text-center dark:text-white mb-12'>News</h2>
 
       <div className='max-w-3xl mx-auto'>
         <ul className='border-l border-slate-200 dark:border-ink-line'>

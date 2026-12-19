@@ -2,18 +2,6 @@ import React from "react";
 import ScholarIcon from "../icons/ScholarIcon";
 
 // Keep this in the same order as the sections on the page.
-const quickLinks = [
-  { label: "Home", href: "#home" },
-  { label: "News", href: "#news" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Publications", href: "#publications" },
-  { label: "Research", href: "#research" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
 const socials = [
   { icon: "bx bxl-linkedin", href: "https://www.linkedin.com/in/nnfiha/", label: "LinkedIn" },
   { icon: "bx bxl-github", href: "https://github.com/nn-fiha", label: "GitHub" },
@@ -22,15 +10,25 @@ const socials = [
   { svg: true, href: "https://scholar.google.com/citations?hl=en&user=EGe-L9cAAAAJ", label: "Google Scholar" },
 ];
 
+const buildDate = process.env.REACT_APP_BUILD_DATE;
+const lastUpdated = buildDate
+  ? new Date(buildDate + 'T00:00:00Z').toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : null;
+
 const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-slate-900 dark:bg-ink-card text-slate-300 dark:text-zinc-300 w-full">
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div>
             <h3 className="text-white text-xl font-bold">Nurun Nahar Fiha</h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-400 max-w-md">
               SQA Engineer & CSE graduate from Jahangirnagar University.
@@ -39,25 +37,6 @@ const Footer = () => {
               <i className="bx bx-map text-base"></i>
               Dhaka, Bangladesh
             </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
-              Quick Links
-            </h4>
-            <ul className="space-y-2 text-sm">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-slate-400 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Get in touch */}
@@ -103,6 +82,7 @@ const Footer = () => {
         <div className="mt-10 pt-6 border-t border-slate-800 dark:border-ink-line flex flex-col md:flex-row items-center justify-between gap-3">
           <span className="text-xs text-slate-500">
             &copy; {year} Nurun Nahar Fiha. All rights reserved.
+            {lastUpdated && <> &middot; Last updated: {lastUpdated}</>}
           </span>
           <a
             href="#home"
